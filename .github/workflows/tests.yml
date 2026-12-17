@@ -12,22 +12,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { python: "3.13", os: "ubuntu-latest", session: "pre-commit" }
+          - { python: "3.14", os: "ubuntu-latest", session: "pre-commit" }
+          - { python: "3.14", os: "ubuntu-latest", session: "mypy" }
           - { python: "3.13", os: "ubuntu-latest", session: "mypy" }
           - { python: "3.12", os: "ubuntu-latest", session: "mypy" }
           - { python: "3.11", os: "ubuntu-latest", session: "mypy" }
           - { python: "3.10", os: "ubuntu-latest", session: "mypy" }
-          - { python: "3.9", os: "ubuntu-latest", session: "mypy" }
+          - { python: "3.14", os: "ubuntu-latest", session: "tests" }
           - { python: "3.13", os: "ubuntu-latest", session: "tests" }
           - { python: "3.12", os: "ubuntu-latest", session: "tests" }
           - { python: "3.11", os: "ubuntu-latest", session: "tests" }
           - { python: "3.10", os: "ubuntu-latest", session: "tests" }
-          - { python: "3.9", os: "ubuntu-latest", session: "tests" }
-          - { python: "3.13", os: "windows-latest", session: "tests" }
-          - { python: "3.13", os: "macos-latest", session: "tests" }
-          - { python: "3.13", os: "ubuntu-latest", session: "typeguard" }
-          - { python: "3.13", os: "ubuntu-latest", session: "xdoctest" }
-          - { python: "3.13", os: "ubuntu-latest", session: "docs-build" }
+          - { python: "3.14", os: "windows-latest", session: "tests" }
+          - { python: "3.14", os: "macos-latest", session: "tests" }
+          - { python: "3.14", os: "ubuntu-latest", session: "typeguard" }
+          - { python: "3.14", os: "ubuntu-latest", session: "xdoctest" }
+          - { python: "3.14", os: "ubuntu-latest", session: "docs-build" }
 
     steps:
       - name: Check out the repository
@@ -113,11 +113,11 @@ jobs:
       - name: Combine coverage data and display human readable report
         run: |
           shopt -s dotglob
+          mv coverage-data-3.14-ubuntu-latest/* .
           mv coverage-data-3.13-ubuntu-latest/* .
           mv coverage-data-3.12-ubuntu-latest/* .
           mv coverage-data-3.11-ubuntu-latest/* .
           mv coverage-data-3.10-ubuntu-latest/* .
-          mv coverage-data-3.9-ubuntu-latest/* .
           uv run nox --force-color --session=coverage
 
       - name: Create coverage report
