@@ -470,14 +470,20 @@ def date_time(
         future: if false uses past tense. Defaults to False.
         use_months: if true return number of months. Defaults to True.
         minimum_unit: The lowest unit that can be used.
-        when: Point in time relative to which _value_ is
-            interpreted.  Defaults to the current time in the local timezone.
+        when: Reference time. Defaults to the current time in UTC for
+            timezone-aware datetimes and local time otherwise.
 
     Returns:
         Time in natural language.
 
     """
-    now = when or _now()
+    if when is not None:
+        now = when
+    elif isinstance(value, dt.datetime) and value.utcoffset() is not None:
+        now = dt.datetime.now(dt.timezone.utc)
+    else:
+        now = _now()
+
     date, delta = date_and_delta(value, now=now)
     # determine tense by value only if datetime/timedelta were passed
     if isinstance(value, (dt.datetime, dt.timedelta)):

@@ -259,6 +259,9 @@ def test_time_delta_high_minimum_unit() -> None:
     "value, expected",
     [
         (NOW, "now"),
+        (NOW_UTC - dt.timedelta(minutes=2), "2 minutes ago"),
+        (NOW_UTC_PLUS_01_00, "now"),
+        (NOW_UTC_PLUS_01_00 + dt.timedelta(minutes=2), "2 minutes from now"),
         (NOW - dt.timedelta(seconds=1), "a second ago"),
         (NOW - dt.timedelta(seconds=30), "30 seconds ago"),
         (NOW - dt.timedelta(minutes=1, seconds=30), "a minute ago"),
@@ -295,6 +298,12 @@ def test_date_time(
 ) -> None:
     """It returns relative time."""
     assert times.date_time(value) == expected
+
+
+def test_date_time_when_explicit() -> None:
+    """An explicit reference time takes precedence for aware datetimes."""
+    when = NOW_UTC + dt.timedelta(minutes=2)
+    assert times.date_time(NOW_UTC_PLUS_01_00, when=when) == "2 minutes ago"
 
 
 @freezegun.freeze_time("2020-02-02")
