@@ -88,7 +88,7 @@ Args:
 future: if false uses past tense. Defaults to False.
 use_months: if true return number of months. Defaults to True.
 minimum_unit: The lowest unit that can be used.
-when: Point in time relative to which \_value\_ is interpreted. Defaults to the current time in the local timezone.
+when: Reference time. Defaults to the current time in UTC for timezone-aware datetimes and local time otherwise.
 
 Specifing `use_months=False` you can supress that unit. Eg.:
 
